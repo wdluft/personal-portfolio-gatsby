@@ -13,6 +13,7 @@ module.exports = {
         path: `${__dirname}/src/images`
       }
     },
+    `gatsby-plugin-image`,
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
     `gatsby-plugin-styled-components`,
@@ -25,7 +26,7 @@ module.exports = {
         background_color: `#00FFFF`,
         theme_color: `#00FFFF`,
         display: `minimal-ui`,
-        icon: `src/images/logo-blue.svg`
+        icon: `src/images/logo-primary.svg`
       }
     }
 

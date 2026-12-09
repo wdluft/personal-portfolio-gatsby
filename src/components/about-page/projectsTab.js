@@ -6,7 +6,7 @@ import randomCommanderImg from '../../images/randomcommander 1.jpg'
 import ManamakerImg from '../../images/manamaker 1.jpg'
 import tomatoTimerImg from '../../images/tomato-timer 1.jpg'
 import styled from 'styled-components'
-import Img from 'gatsby-image'
+import { GatsbyImage } from 'gatsby-plugin-image'
 import { graphql, useStaticQuery } from 'gatsby'
 
 const ProjectsTab = () => {
@@ -14,9 +14,7 @@ const ProjectsTab = () => {
     query {
       file(relativePath: { eq: "become-by-doing 1.jpg" }) {
         childImageSharp {
-          fluid(maxWidth: 450) {
-            ...GatsbyImageSharpFluid
-          }
+          gatsbyImageData(width: 450, layout: CONSTRAINED)
         }
       }
     }
@@ -134,7 +132,10 @@ const ProjectsTab = () => {
               </a>
             </div>
             {/* <img src={blogImg} alt="Become by Doing blog" /> */}
-            <Img fluid={data.file.childImageSharp.fluid} />
+            <GatsbyImage
+              image={data.file.childImageSharp.gatsbyImageData}
+              alt="Become by Doing blog"
+            />
           </TabPannelWrapper>
         </TabPanel>
       </Tabs>
